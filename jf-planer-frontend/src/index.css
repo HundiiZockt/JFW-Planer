@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-cover bg-center bg-fixed;
+  background-image: url('src/utilities/background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; 
+  background-color: #000; /* Fallback */
+  margin: 0;
+}
+
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+}
+
+.btn-yellow {
+  @apply bg-[#fbbf24] text-black font-bold;
+}
+.btn-yellow:hover {
+  @apply bg-yellow-400;
+}
+
+/* Kalender-Styling */
+/* Kalender Header Buttons */
+.rbc-toolbar button {
+  @apply bg-[#fbbf24] text-black font-semibold px-4 py-1 rounded-lg transition hover:bg-yellow-400;
+  border: none;
+  cursor: pointer;
+}
+
+.rbc-month-view > table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.rbc-day-bg,
+.rbc-month-row,
+.rbc-row-segment,
+.rbc-month-view td,
+.rbc-month-view th {
+  border: 0.2px solid black !important;
+  background-color: rgba(0,0,0,0.1);
+}
+
+/* Entferne doppelte horizontale Linien bei Events */
+.rbc-row-content {
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+.rbc-row-segment {
+  border: none !important;
+  background-color: transparent !important;
+}
+
+/* Kalender Header Title */
+.rbc-toolbar-label {
+  @apply text-[#dc2626] font-bold text-xl;
+}
+
+/* Wochentags-Überschrift */
+.rbc-header {
+  @apply text-[#dc2626] text-yellow-300 font-semibold border border-black;
+  border: 0.2px solid black !important;
+  background-color: rgba(0,0,0,0.1);
+}
+
+/* Zellen im Kalender */
+.rbc-day-bg {
+  @apply border border-black bg-black/10;
+}
+
+/* Hover auf Zellen */
+.rbc-day-bg:hover {
+  @apply bg-[#dc2626]/30 cursor-pointer;
+}
+
+/* Events */
+.rbc-event {
+  @apply bg-[#dc2626] text-white rounded-lg px-2 py-1 font-semibold shadow-md;
+  border-left: 4px solid #ffcc00;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+/* Tooltip für Events (optional, falls benutzt) */
+.rbc-event-label {
+  @apply text-yellow-300;
+}
+
+.navbar {
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+}
+
+
+
+
