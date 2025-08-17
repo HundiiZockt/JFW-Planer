@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 version: "3.9"
 
 services:
@@ -22,3 +23,29 @@ services:
 
 volumes:
   jfplaner_data:
+=======
+version: "3.9"
+
+services:
+  jf-planer:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://user:password@db:5432/jfplaner
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: jfplaner
+    volumes:
+      - jfplaner_data:/var/lib/postgresql/data
+
+volumes:
+  jfplaner_data:
+>>>>>>> 2af7cd7e6bb9dedae6b6e1a75385d3ecae522435
