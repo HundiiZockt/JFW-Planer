@@ -31,7 +31,7 @@ export default function Navbar() {
         `}
       >
         <div className="flex justify-between items-center p-4 border-b border-gray-700">
-          <div className="text-xl font-bold">TerraLab</div>
+          <div className="text-xl font-bold">JFW-Planer</div>
           <button
             onClick={() => setSidebarOpen(false)}
             className="text-3xl focus:outline-none"

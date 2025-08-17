@@ -79,6 +79,12 @@ class EventRead(EventBase):
     class Config:
         orm_mode = True
 
+class Event(EventBase):
+    id: int
+
+    class Config:
+        orm_mode = True
+
 class EventUpdate(BaseModel):
     title: Optional[str] = None
     theme: Optional[str] = None

@@ -56,7 +56,7 @@ export default function PersonenOverviewPage() {
             <h2 className="text-lg font-semibold mb-1">{person.name}</h2>
             <p className="text-sm text-gray-400">🎂 {person.birthdate}</p>
             <p className="text-sm text-gray-400">👤 {person.role}</p>
-            <p className="text-sm text-gray-400 mb-2">📅 Eintritt: {person.joined}</p>
+            <p className="text-sm text-gray-400 mb-2">📅 Eintritt: {person.joined_at}</p>
 
             <div className="flex gap-2">
               <button
@@ -115,7 +115,7 @@ export default function PersonenOverviewPage() {
             <input
               type="date"
               name="joined"
-              value={editingPerson.joined}
+              value={editingPerson.joined_at}
               onChange={handleEditChange}
               className="w-full mb-4 p-2 border rounded"
             />
