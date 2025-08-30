@@ -112,7 +112,7 @@ export default function EventDetailPage() {
   if (!event) return <div className="p-6 text-white">Kein Event gefunden</div>;
 
   return (
-    <div className="p-6 text-white">
+    <div className="bg-black/60 min-h-screen text-white pt-20 px-6">
       <h1 className="text-2xl font-bold mb-4">{event.title || "Unbenanntes Event"}</h1>
       <p className="text-gray-400 mb-2">
         📅 {event.start ? new Date(event.start).toLocaleString() : "Kein Datum"}

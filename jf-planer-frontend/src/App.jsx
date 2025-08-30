@@ -11,6 +11,8 @@ import PersonenOverviewPage from './pages/PersonenOverviewPage.jsx';
 import InjuryOverviewPage from './pages/InjuryOverviewPage.jsx';
 import EventDetailPage from './pages/EventDetailPage.jsx';
 import LandingPage from './pages/LandingPage.jsx';
+import InventoryOverviewPage from "./pages/InventoryOverviewPage";
+import InventoryDetailPage from './pages/InventoryDetailPage.jsx';  
 
 export default function App() {
   return (
@@ -28,6 +30,8 @@ export default function App() {
         <Route path="/verletzungsbuch" element={<InjuryOverviewPage />} />
         <Route path="/dienst/:id" element={<EventDetailPage />} />
         <Route path="/landing" element={<LandingPage />} />
+        <Route path="/inventory" element={<InventoryOverviewPage />} />
+        <Route path="/inventory/:itemId" element={<InventoryDetailPage />} />
       </Routes>
     </BrowserRouter>
   );

@@ -68,3 +68,15 @@ class Attendance(Base):
     person = relationship("Person")
 
 Event.attendances = relationship("Attendance", back_populates="event", cascade="all, delete-orphan")
+
+class InventoryItem(Base):
+    __tablename__ = "inventory"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String, nullable=False)
+    category = Column(String, nullable=False)  # Kleidung, Gerät, Verbrauchsmaterial
+    serial_number = Column(String, unique=True, nullable=True)
+    assigned_to = Column(Integer, ForeignKey("persons.id"), nullable=True)
+    status = Column(String, default="Einsatzbereit")  # Einsatzbereit, Wartung, Defekt
+    next_check = Column(DateTime, nullable=True)
+    notes = Column(Text, nullable=True)

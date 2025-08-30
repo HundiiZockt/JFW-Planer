@@ -42,7 +42,7 @@ export default function PersonenOverviewPage() {
   };
 
   return (
-    <div className="p-8 bg-black/60 min-h-screen text-white">
+    <div className="bg-black/60 min-h-screen text-white pt-20 px-6">
       <h1 className="text-2xl font-bold mb-6 border-b border-gray-700 pb-2">
         Personenübersicht
       </h1>

@@ -129,3 +129,22 @@ class InjuryRead(BaseModel):
 
     class Config:
         orm_mode = True
+
+# --------- Inventory ---------
+class InventoryItemBase(BaseModel):
+    name: str
+    category: str
+    serial_number: Optional[str] = None
+    assigned_to: Optional[int] = None
+    status: str = "Einsatzbereit"
+    next_check: Optional[datetime] = None
+    notes: Optional[str] = None
+
+class InventoryItemCreate(InventoryItemBase):
+    pass
+
+class InventoryItemRead(InventoryItemBase):
+    id: int
+
+    class Config:
+        orm_mode = True

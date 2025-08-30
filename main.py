@@ -57,10 +57,6 @@ def get_db():
         db.close()
 
 # Dienst erstellen
-@app.post("/events/", response_model=schemas.Event)
-def create_event(event: schemas.EventCreate, db: Session = Depends(get_db)):
-    db_event = models.Event(**event.dict())
-
 @app.post("/events/", response_model=schemas.EventRead)
 def create_event(event: schemas.EventCreate, db: Session = Depends(get_db)):
     db_event = models.Event(
@@ -187,3 +183,43 @@ def update_event(event_id: int, updated_event: schemas.EventUpdate, db: Session 
     db.commit()
     db.refresh(db_event)
     return db_event
+
+# INVENTAR
+@app.post("/inventory/", response_model=schemas.InventoryItemRead)
+def create_inventory(item: schemas.InventoryItemCreate, db: Session = Depends(get_db)):
+    db_item = models.InventoryItem(**item.dict())
+    db.add(db_item)
+    db.commit()
+    db.refresh(db_item)
+    return db_item
+
+@app.get("/inventory/", response_model=list[schemas.InventoryItemRead])
+def read_inventory(db: Session = Depends(get_db)):
+    return db.query(models.InventoryItem).order_by(models.InventoryItem.name).all()
+
+@app.get("/inventory/{item_id}", response_model=schemas.InventoryItemRead)
+def read_inventory_item(item_id: int, db: Session = Depends(get_db)):
+    item = db.query(models.InventoryItem).filter(models.InventoryItem.id == item_id).first()
+    if not item:
+        raise HTTPException(status_code=404, detail="Item not found")
+    return item
+
+@app.put("/inventory/{item_id}", response_model=schemas.InventoryItemRead)
+def update_inventory(item_id: int, updated: schemas.InventoryItemCreate, db: Session = Depends(get_db)):
+    db_item = db.query(models.InventoryItem).filter(models.InventoryItem.id == item_id).first()
+    if not db_item:
+        raise HTTPException(status_code=404, detail="Item not found")
+    for key, value in updated.dict().items():
+        setattr(db_item, key, value)
+    db.commit()
+    db.refresh(db_item)
+    return db_item
+
+@app.delete("/inventory/{item_id}")
+def delete_inventory(item_id: int, db: Session = Depends(get_db)):
+    db_item = db.query(models.InventoryItem).filter(models.InventoryItem.id == item_id).first()
+    if not db_item:
+        raise HTTPException(status_code=404, detail="Item not found")
+    db.delete(db_item)
+    db.commit()
+    return {"detail": "Item deleted"}

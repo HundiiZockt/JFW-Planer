@@ -50,13 +50,6 @@ export default function Navbar() {
             Kalender
           </a>
           <a
-            href="/notes"
-            className="hover:text-yellow-400 transition"
-            onClick={() => setSidebarOpen(false)}
-          >
-            Notizen
-          </a>
-          <a
             href="/dienste"
             className="hover:text-yellow-400 transition"
             onClick={() => setSidebarOpen(false)}
@@ -76,6 +69,13 @@ export default function Navbar() {
             onClick={() => setSidebarOpen(false)}
           >
             Verletzungsbuch
+          </a>
+          <a
+            href="/inventory"
+            className="hover:text-yellow-400 transition"
+            onClick={() => setSidebarOpen(false)}
+          >
+            Inventar
           </a>
           <a
             href="/dienst-anlegen"
